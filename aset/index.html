@@ -212,6 +212,12 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
 .surat table.id td{padding:2px 6px;vertical-align:top}
 .surat .ttd{display:flex;justify-content:space-between;margin-top:18px;text-align:center}
 .surat .ttd div{width:45%}
+.surat .kop{position:relative}
+.surat .kop b{display:block;font-size:12.5pt;line-height:1.25}
+.surat .fcode{position:absolute;right:0;top:-4px;font:700 24pt Arial,sans-serif}
+.surat .shead{display:flex;justify-content:space-between;align-items:flex-start;margin:6px 0 10px}
+.surat .stitle{flex:1;text-align:center;font:700 10.5pt Arial,sans-serif;line-height:1.35}
+.surat .kbox{width:34%;border:1px solid #000;padding:6px 8px;min-height:54px;font:10.5pt Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -235,7 +241,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
   <nav class="tabs"><div class="wrap" id="tabs">
     <button data-v="dashboard" class="on">Dashboard</button>
     <button data-v="katalog">Katalog Alat</button>
-    <button data-v="pinjam">Ajukan Peminjaman<span class="cart-count" id="cartCount" style="display:none">0</span></button>
+    <button data-v="pinjam">Formulir Peminjaman<span class="cart-count" id="cartCount" style="display:none">0</span></button>
     <button data-v="agenda">Agenda Lab</button>
     <button data-v="status">Cek Status</button>
     <button data-v="admin" class="admin-tab">Panel Laboran</button>
@@ -296,7 +302,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
   <!-- PINJAM -->
   <section class="view" id="v-pinjam">
     <h2 class="title">Ajukan Peminjaman Alat</h2>
-    <p class="sub">Pilih paket alat (alat utama + pendukung), sesuaikan jumlah, lalu isi data peminjam. Permohonan akan diverifikasi laboran.</p>
+    <p class="sub">Formulir peminjaman alat. Alur: <b>isi formulir</b> → <b>disetujui laboran</b> → <b>alat diserahkan & dicek</b> → <b>dikembalikan & dicek</b>. Stok di dashboard berkurang saat permohonan disetujui dan bertambah kembali saat alat dikembalikan.</p>
     <div class="grid" style="gap:16px">
       <div class="card"><div class="card-b">
         <div class="step"><i>1</i>Tentukan periode peminjaman</div>
@@ -320,8 +326,14 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
       </div>
 
       <div class="card"><div class="card-b">
-        <div class="step"><i>4</i>Data peminjam</div>
+        <div class="step"><i>4</i>Data peminjam & kegiatan</div>
         <form id="formPinjam" class="form-grid" autocomplete="on">
+          <div class="fld"><label>Jenis kegiatan (agenda) <span class="req">*</span></label>
+            <select class="inp" name="Keperluan" required><option>Praktikum</option><option>Penelitian</option><option>Pengabdian Masyarakat</option></select></div>
+          <div class="fld"><label>Judul / Mata Kuliah <span class="req">*</span></label><input class="inp" name="Nama_Kegiatan" required list="agendaList" placeholder="mis. Praktikum Ilmu Ukur Tanah II"><datalist id="agendaList"></datalist></div>
+          <div class="fld"><label>Kelompok / Kelas</label><input class="inp" name="Kelompok" placeholder="mis. Kelompok 3 / Kelas A"></div>
+          <div class="fld"><label>Program Studi <span class="req">*</span></label>
+            <select class="inp" name="Program_Studi" required><option>S1</option><option>S2</option><option>S3</option><option>D4 / Sarjana Terapan</option><option>Lainnya</option></select></div>
           <div class="fld"><label>Nama lengkap / PIC regu <span class="req">*</span></label><input class="inp" name="Nama" required></div>
           <div class="fld"><label>NIM / NIP / NIU <span class="req">*</span></label><input class="inp" name="NIM_NIP" required></div>
           <div class="fld"><label>Peran <span class="req">*</span></label>
@@ -329,9 +341,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
           <div class="fld"><label>Prodi / Instansi</label><input class="inp" name="Prodi_Instansi" placeholder="mis. S1 Teknik Geodesi"></div>
           <div class="fld"><label>No. HP / WhatsApp <span class="req">*</span></label><input class="inp" name="No_HP" required inputmode="tel"></div>
           <div class="fld"><label>Email</label><input class="inp" type="email" name="Email"></div>
-          <div class="fld"><label>Keperluan <span class="req">*</span></label>
-            <select class="inp" name="Keperluan" required><option>Praktikum</option><option>Penelitian</option><option>PPM</option><option>Kemah Kerja</option><option>Tugas Akhir / Skripsi / Tesis</option><option>Lainnya</option></select></div>
-          <div class="fld"><label>Nama kegiatan / mata kuliah / regu</label><input class="inp" name="Nama_Kegiatan" list="agendaList" placeholder="mis. Praktikum IUT II – Regu 3"><datalist id="agendaList"></datalist></div>
+          <div class="fld"><label>Dosen pengampu / pembimbing</label><input class="inp" name="Dosen_Pengampu" placeholder="untuk tanda tangan persetujuan"></div>
           <div class="fld full"><label>Catatan untuk laboran</label><textarea class="inp" name="Catatan_User" rows="2" placeholder="mis. lokasi pengukuran, kebutuhan nomor seri tertentu"></textarea></div>
           <div class="full" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <button class="btn pri" type="submit" id="submitBtn">Kirim permohonan</button>
@@ -357,7 +367,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
           <div class="legend">
             <span><i class="dot" style="background:#257de0"></i>Praktikum</span>
             <span><i class="dot" style="background:#6a4ce2"></i>Penelitian</span>
-            <span><i class="dot" style="background:#00a07f"></i>PPM</span>
+            <span><i class="dot" style="background:#00a07f"></i>Pengabdian Masyarakat</span>
             <span><i class="dot" style="background:#f47230"></i>Kemah Kerja</span>
             <span><i class="dot" style="background:#8a94a3"></i>Lainnya</span>
           </div>
@@ -368,7 +378,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
     </div>
     <div class="card" style="margin-top:16px">
       <div class="card-h"><h3>Daftar agenda</h3>
-        <div class="right"><select class="inp" id="agFilter" style="width:auto"><option value="">Semua jenis</option><option>Praktikum</option><option>Penelitian</option><option>PPM</option><option>Kemah Kerja</option><option>Kalibrasi/Perawatan</option><option>Lainnya</option></select></div></div>
+        <div class="right"><select class="inp" id="agFilter" style="width:auto"><option value="">Semua jenis</option><option>Praktikum</option><option>Penelitian</option><option>Pengabdian Masyarakat</option><option>Kemah Kerja</option><option>Kalibrasi/Perawatan</option><option>Lainnya</option></select></div></div>
       <div class="tbl-wrap" id="agTable"></div>
     </div>
   </section>
@@ -408,6 +418,7 @@ footer{color:var(--text-3);font-size:12px;text-align:center;padding:20px}
       <div class="card"><div class="tbl-wrap" id="invTable"></div></div>
     </div>
     <div id="a-paket" style="display:none">
+      <div class="toolbar"><button class="btn pri" id="pkAddNew">+ Tambah paket baru</button></div>
       <div class="note info" style="margin-bottom:12px">Format pendukung: <code>KODE:jumlah;KODE:jumlah</code>, mis. <code>PD-01:3;PD-03:2</code>. Jumlah pendukung dikalikan dengan jumlah set yang dipinjam.</div>
       <div class="card"><div class="tbl-wrap" id="pkTable"></div></div>
     </div>
@@ -776,7 +787,7 @@ async function submitPinjam(e){
 }
 
 /* ============================== AGENDA ============================== */
-const evCls = j => ({Praktikum:'ev-Praktikum',Penelitian:'ev-Penelitian',PPM:'ev-PPM','Kemah Kerja':'ev-Kemah'})[j] || 'ev-Lain';
+const evCls = j => ({Praktikum:'ev-Praktikum',Penelitian:'ev-Penelitian',PPM:'ev-PPM','Pengabdian Masyarakat':'ev-PPM','Kemah Kerja':'ev-Kemah'})[j] || 'ev-Lain';
 function renderCal(){
   const ref = S.calRef || (S.calRef = new Date(today()+'T00:00:00'));
   const y = ref.getFullYear(), mo = ref.getMonth();
@@ -807,7 +818,7 @@ function showAgenda(id){
   if (S.admin){ $('#agEdit').onclick = () => formAgenda(a); $('#agDel').onclick = () => confirmBox(`Hapus agenda "${a.Judul}"?`, async () => { await B.hapusAgenda(a.ID); toast('Agenda dihapus'); load(true); }); }
 }
 function formAgenda(a={}){
-  const jenis = ['Praktikum','Penelitian','PPM','Kemah Kerja','Kalibrasi/Perawatan','Lainnya'];
+  const jenis = ['Praktikum','Penelitian','Pengabdian Masyarakat','Kemah Kerja','Kalibrasi/Perawatan','Lainnya'];
   openModal(a.ID ? 'Ubah agenda' : 'Tambah agenda', `<form id="fAg" class="form-grid">
     <div class="fld full"><label>Judul kegiatan <span class="req">*</span></label><input class="inp" name="Judul" required value="${esc(a.Judul)}"></div>
     <div class="fld"><label>Jenis</label><select class="inp" name="Jenis">${jenis.map(j=>`<option ${a.Jenis===j?'selected':''}>${j}</option>`).join('')}</select></div>
@@ -844,35 +855,56 @@ async function cek(){
 }
 
 /* ============================ SURAT CETAK ============================ */
+function kodeForm(items){
+  const k = items.map(i => (alatBy(i.kode)||{}).Kategori);
+  if (k.includes('Total Station')) return 'TS';
+  if (k.includes('GNSS Geodetik') || k.includes('GNSS Navigasi & Mapping')) return 'GNSS';
+  if (k.includes('Waterpass Digital') || k.includes('Waterpass Otomatis')) return 'WP';
+  if (k.includes('Theodolite')) return 'TH';
+  if (k.includes('Hidrografi')) return 'HIDRO';
+  if (k.includes('Fotogrametri & UAV')) return 'UAV';
+  return '';
+}
 function cetakSurat(p){
   if (!p) return;
-  const it = parseItems(p.Item);
+  const it = parseItems(p.Item), seri = parseSeri(p.No_Seri);
+  const cs = {}; String(p.Cek_Serah||'').split(';').forEach(x=>{ const [k,v]=x.split(':'); if(k) cs[k]=v; });
+  const prodi = ['S.1','S.2','S.3'].map(x => (String(p.Program_Studi||'').replace('S','S.').startsWith(x)) ? `<b><u>${x}</u></b>` : x).join(' / ');
+  const lab = S.set.NAMA_LAB_SURAT || 'LABORATORIUM SURVEI DAN PEMETAAN';
+  const alamat = S.set.ALAMAT_LAB || 'Jl Grafika no 2 Yogyakarta Tlp./Fax (0274) 520226';
+  const kembali = String(p.Tgl_Dikembalikan||'');
+  const dot = '……………………………………';
   $('#printArea').innerHTML = `<div class="surat">
-    <div class="kop"><b>LABORATORIUM DEPARTEMEN TEKNIK GEODESI</b>FAKULTAS TEKNIK UNIVERSITAS GADJAH MADA</div>
-    <h2>SURAT PEMINJAMAN ALAT DAN BARANG</h2><p style="text-align:center;margin:2px 0 12px">Nomor: ${esc(p.ID)}</p>
-    <p>Yang bertanda tangan di bawah ini:</p>
-    <table class="id"><tr><td style="width:190px">Nama / PIC</td><td>: ${esc(p.Nama)}</td></tr><tr><td>NIM / NIP</td><td>: ${esc(p.NIM_NIP)}</td></tr><tr><td>Peran / Prodi</td><td>: ${esc(p.Peran)} ${p.Prodi_Instansi?'– '+esc(p.Prodi_Instansi):''}</td></tr><tr><td>No. HP</td><td>: ${esc(p.No_HP||'……………………')}</td></tr><tr><td>Keperluan / Kegiatan</td><td>: ${esc(p.Keperluan)} ${p.Nama_Kegiatan?'– '+esc(p.Nama_Kegiatan):''}</td></tr><tr><td>Tanggal peminjaman</td><td>: ${fmtD(p.Tgl_Pinjam)} s.d. ${fmtD(p.Tgl_Kembali)}</td></tr></table>
-    <p>mengajukan permohonan peminjaman alat survei dan pemetaan sebagai berikut:</p>
-    <table class="b"><thead><tr><th style="width:30px">No</th><th>Nama Alat</th><th>Merk/Tipe</th><th style="width:50px">Jml</th><th>Type / No. Seri</th><th style="width:60px">Cek Peminjam</th><th style="width:60px">Cek Petugas</th></tr></thead>
-    <tbody>${it.map((i,n)=>{const a=alatBy(i.kode)||{}; return `<tr><td style="text-align:center">${n+1}</td><td>${esc(a.Nama_Alat||i.kode)}</td><td>${esc(a.Merk_Tipe||'')}</td><td style="text-align:center">${i.qty}</td><td></td><td></td><td></td></tr>`;}).join('')}</tbody></table>
-    <p>Peminjam bertanggung jawab atas keutuhan dan kebersihan alat selama masa peminjaman, serta mengembalikan alat tepat waktu.</p>
-    <div class="ttd"><div>Petugas Laboratorium<br><br><br><br>(${esc(p.Petugas||'…………………………')})</div><div>Yogyakarta, ${fmtD(today())}<br>Peminjam<br><br><br><br>(${esc(p.Nama)})</div></div>
-    <h3 style="margin-top:22px;font-size:12pt;border-top:1px dashed #000;padding-top:10px">Berita Acara Pengembalian Alat dan Barang</h3>
-    <p>Telah dikembalikan alat dan barang tersebut pada hari/tanggal: …………………… pukul: ………… Keadaan alat: ……………………<br>Catatan khusus: ……………………………………………………………………………</p>
-    <div class="ttd"><div>Petugas Laboratorium<br><br><br><br>(……………………………)</div><div>Peminjam<br><br><br><br>(……………………………)</div></div></div>`;
+    <div class="kop"><span class="fcode">${kodeForm(it)}</span><b>${esc(lab)}</b><b>DEPARTEMEN TEKNIK GEODESI</b><b>FAKULTAS TEKNIK UNIVERSITAS GADJAH MADA</b><span style="font-size:10pt">Alamat : ${esc(alamat)}</span></div>
+    <div class="shead"><div class="stitle">SURAT PEMINJAMAN<br>ALAT DAN BARANG LABORATORIUM<br>${esc(lab.replace(/^LABORATORIUM\s*/i,''))}</div><div class="kbox"><b>KELOMPOK / KELAS:</b><br>${esc(p.Kelompok||'')}</div></div>
+    <table class="id" style="width:100%"><tr><td colspan="2">Yang bertanda tangan dibawah ini :</td><td style="text-align:right">Program Studi ( ${prodi} )</td></tr>
+      <tr><td style="width:160px">Nama</td><td colspan="2">: ${esc(p.Nama)}</td></tr><tr><td>NIM / NIP</td><td colspan="2">: ${esc(p.NIM_NIP)}</td></tr>
+      <tr><td>${esc(p.Keperluan||'Praktikum')}</td><td colspan="2">: ${esc(p.Nama_Kegiatan||dot)}</td></tr><tr><td>Tanggal Peminjaman</td><td colspan="2">: ${fmtD(p.Tgl_Pinjam)} s.d. ${fmtD(p.Tgl_Kembali)}</td></tr><tr><td>Nomor HP</td><td colspan="2">: ${esc(p.No_HP||dot)}</td></tr></table>
+    <table class="b"><thead><tr><th style="width:34px">No.</th><th>NAMA ALAT</th><th style="width:70px">JUMLAH</th><th style="width:34%">KETERANGAN</th><th style="width:46px">CEK</th></tr></thead>
+    <tbody>${it.map((i,n)=>{const a=alatBy(i.kode)||{}; const utama = a.Jenis==='Alat Utama';
+      return `<tr><td style="text-align:center">${n+1}.</td><td>${esc(a.Nama_Alat||i.kode)}${a.Merk_Tipe&&a.Merk_Tipe!=='-'?` ( ${esc(a.Merk_Tipe)} )`:''}</td><td style="text-align:center">${i.qty}</td><td>${utama?`Type Alat / No. Seri :<br>${esc(seri[i.kode]||'')}`:esc(seri[i.kode]||'')}</td><td style="text-align:center;font-size:13pt">${cs[i.kode]==='OK'?'☑':'☐'}</td></tr>`;}).join('')}</tbody></table>
+    <p style="margin:4px 0 0;font-size:9.5pt"><i>* Coret yang tidak perlu</i></p>
+    <p>Demikian permohonan ini diajukan. Atas bantuan dan kerjasamanya, saya ucapkan terima kasih.</p>
+    <div class="ttd"><div style="text-align:left">Mengetahui dan menyetujui<br>Dosen Pengampu<br><br><br><br>( ${esc(p.Dosen_Pengampu||'…………………………')} )</div><div>Yogyakarta, ${fmtD(String(p.Timestamp||today()).slice(0,10))}<br><br><br><br><br>( ${esc(p.Nama)} )</div></div>
+    <h3 style="text-align:center;margin:20px 0 6px;font-size:12pt;border-top:1px solid #000;padding-top:10px">Berita Acara Pengembalian Alat dan Barang</h3>
+    <table class="b"><tr><td style="width:62%;vertical-align:top">Telah dikembalikan alat dan barang tersebut pada :<br>
+      Hari/ Tanggal : ${kembali?fmtD(kembali.slice(0,10)):dot}<br>Pukul : ${kembali.slice(11,16)||dot}<br>Keadaan Alat : ${esc(p.Kondisi_Kembali||dot)}<br>Catatan Khusus : ${esc(kembali?(p.Catatan_Admin||'-'):dot)}</td>
+      <td style="text-align:center;vertical-align:top">Petugas Laboratorium<br><br><br><br>( ${esc(p.Petugas||'…………………………')} )</td></tr></table>
+    <p style="font-size:9pt;color:#444;margin-top:8px">ID peminjaman: ${esc(p.ID)} · Status: ${esc(p.Status||'')}</p></div>`;
   setTimeout(() => window.print(), 50);
 }
 
 /* =============================== ADMIN =============================== */
 function loginBox(){
   if (S.admin){ S.admin = null; ss.del('adm'); document.body.classList.remove('is-admin'); $('#roleBtn').textContent='Masuk Laboran'; $$('.admin-only').forEach(e=>e.style.display='none'); go('dashboard'); load(true); toast('Keluar dari mode laboran'); return; }
-  openModal('Masuk sebagai Laboran', `<form id="fLogin" class="form-grid" style="grid-template-columns:1fr"><div class="fld"><label>Nama petugas</label><input class="inp" name="nama" required placeholder="mis. Iqbal"></div><div class="fld"><label>Password admin</label><input class="inp" type="password" name="pw" required></div></form>`,
+  openModal('Masuk sebagai Laboran', `<form id="fLogin" class="form-grid" style="grid-template-columns:1fr"><div class="fld"><label>Nama petugas</label>${daftarLaboran().length ? `<select class="inp" name="nama" required>${daftarLaboran().map(n=>`<option>${esc(n)}</option>`).join('')}</select>` : '<input class="inp" name="nama" required placeholder="mis. Iqbal">'}</div><div class="fld"><label>Password admin</label><input class="inp" type="password" name="pw" required></div></form>`,
     `<button class="btn" data-close>Batal</button><button class="btn pri" id="doLogin">Masuk</button>`);
   const go2 = async () => { const f = $('#fLogin'); if(!f.reportValidity()) return; const d = Object.fromEntries(new FormData(f).entries());
     try{ $('#doLogin').disabled = true; await B.login(d.pw, d.nama); S.admin = {pw:d.pw, nama:d.nama}; ss.set('adm', JSON.stringify(S.admin)); afterLogin(); closeModal(); }
     catch(e){ toast(e.message, true); $('#doLogin').disabled = false; } };
   $('#doLogin').onclick = go2; $('#fLogin').onsubmit = e => { e.preventDefault(); go2(); };
 }
+function daftarLaboran(){ return String(S.set.DAFTAR_LABORAN||'').split(';').map(s=>s.trim()).filter(Boolean); }
 function afterLogin(){ document.body.classList.add('is-admin'); $('#roleBtn').textContent = `Keluar (${S.admin.nama})`; $$('.admin-only').forEach(e=>e.style.display=''); $('#adminSub').textContent = `Masuk sebagai ${S.admin.nama}. Kelola permohonan, serah-terima alat, agenda, dan inventaris.`; go('admin'); load(true); }
 function renderAdmin(){ renderPermohonan(); renderInv(); renderPkAdm(); renderAgAdm(); }
 function renderPermohonan(){
@@ -888,7 +920,7 @@ function renderPermohonan(){
     const hp = String(p.No_HP||'').replace(/\D/g,'').replace(/^0/,'62');
     return `<tr data-id="${esc(p.ID)}"><td><b>${esc(p.ID)}</b><div class="small muted">${esc(p.Timestamp)}</div></td>
       <td><b>${esc(p.Nama)}</b><div class="small muted">${esc(p.NIM_NIP)} · ${esc(p.Peran)}</div>${hp?`<a class="small" href="https://wa.me/${esc(hp)}" target="_blank" rel="noopener">WA ${esc(p.No_HP)}</a>`:''}</td>
-      <td>${esc(p.Keperluan)}<div class="small muted">${esc(p.Nama_Kegiatan)}</div>${p.Catatan_User?`<div class="small" style="color:var(--info)">“${esc(p.Catatan_User)}”</div>`:''}</td>
+      <td>${esc(p.Keperluan)}<div class="small muted">${esc(p.Nama_Kegiatan)}${p.Kelompok?' · '+esc(p.Kelompok):''}</div>${p.Dosen_Pengampu?`<div class="small muted">Dosen: ${esc(p.Dosen_Pengampu)}</div>`:''}${p.Catatan_User?`<div class="small" style="color:var(--info)">“${esc(p.Catatan_User)}”</div>`:''}</td>
       <td class="small" style="white-space:nowrap">${fmtD(p.Tgl_Pinjam)}<br>– ${fmtD(p.Tgl_Kembali)}</td>
       <td class="small">${itemsList(p.Item, 5)}</td>
       <td><span class="chip st-${esc(p.Status)}">${esc(p.Status)}</span>${late?'<div><span class="chip st-Terlambat" style="margin-top:4px">Terlambat</span></div>':''}${p.Catatan_Admin?`<div class="small muted" style="margin-top:4px">${esc(p.Catatan_Admin)}</div>`:''}</td>
@@ -902,21 +934,48 @@ function renderPermohonan(){
 }
 function aksiStatus(p, st){
   const label = {Disetujui:'Setujui permohonan',Ditolak:'Tolak permohonan',Dipinjam:'Serahkan alat ke peminjam',Dikembalikan:'Terima pengembalian alat',Dibatalkan:'Batalkan permohonan'}[st];
-  openModal(label, `<p style="margin-top:0"><b>${esc(p.ID)}</b> · ${esc(p.Nama)} · ${fmtD(p.Tgl_Pinjam)} – ${fmtD(p.Tgl_Kembali)}</p><div class="small" style="margin-bottom:12px">${itemsList(p.Item)}</div>
-    ${st==='Dikembalikan'?`<div class="fld" style="margin-bottom:10px"><label>Kondisi alat saat kembali</label><select class="inp" id="aKond"><option>Lengkap & baik</option><option>Lengkap, ada kerusakan ringan</option><option>Tidak lengkap</option><option>Rusak berat</option></select></div>`:''}
-    <div class="fld"><label>Catatan laboran ${st==='Ditolak'?'(alasan penolakan)':''}</label><textarea class="inp" id="aNote" rows="2">${esc(p.Catatan_Admin||'')}</textarea></div>
-    ${st==='Dikembalikan'?'<p class="small muted">Bila ada kerusakan, perbarui jumlah Baik/Rusak di tab Inventaris.</p>':''}<div id="aWarn"></div>`,
+  const items = parseItems(p.Item);
+  const seri = parseSeri(p.No_Seri);
+  const cekMode = st==='Dipinjam' || st==='Dikembalikan';
+  const daftar = cekMode ? `<table class="tbl" style="margin-bottom:12px"><thead><tr><th>Cek</th><th>Alat</th><th class="num">Jml</th><th>${st==='Dipinjam'?'Type alat / No. seri':'Type / No. seri (saat dipinjam)'}</th></tr></thead><tbody>${items.map(i=>{ const a = alatBy(i.kode)||{}; const utama = a.Jenis==='Alat Utama';
+      return `<tr><td><input type="checkbox" class="ck" data-k="${esc(i.kode)}" style="width:18px;height:18px"></td><td><button class="linkish" data-hover="${esc(i.kode)}" data-open="${esc(i.kode)}">${esc(namaAlat(alatBy(i.kode)))}</button></td><td class="num">${i.qty}</td>
+      <td>${st==='Dipinjam' ? `<input class="inp sn" data-k="${esc(i.kode)}" value="${esc(seri[i.kode]||'')}" placeholder="${utama?'wajib: type & no. seri':'no. alat (opsional)'}" ${utama?'data-req="1"':''}>` : esc(seri[i.kode]||'-')}</td></tr>`; }).join('')}</tbody></table>
+      <label class="check" style="margin-bottom:10px"><input type="checkbox" id="ckAll"> Centang semua</label>` : `<div class="small" style="margin-bottom:12px">${itemsList(p.Item)}</div>`;
+  openModal(label, `<p style="margin-top:0"><b>${esc(p.ID)}</b> · ${esc(p.Nama)} · ${esc(p.Keperluan)}: ${esc(p.Nama_Kegiatan||'-')}<br><span class="small muted">${fmtD(p.Tgl_Pinjam)} – ${fmtD(p.Tgl_Kembali)}${p.Kelompok?' · '+esc(p.Kelompok):''}</span></p>
+    ${st==='Disetujui'?'<div class="note info" style="margin-bottom:12px">Setelah disetujui, unit dicadangkan (stok ready di dashboard berkurang) dan kegiatan otomatis masuk ke Agenda Lab.</div>':''}
+    ${daftar}
+    ${st==='Dikembalikan'?`<div class="form-grid" style="margin-bottom:10px"><div class="fld"><label>Keadaan alat</label><select class="inp" id="aKond"><option>Lengkap & baik</option><option>Lengkap, ada kerusakan ringan</option><option>Tidak lengkap</option><option>Rusak berat</option></select></div></div>`:''}
+    <div class="fld"><label>${st==='Dikembalikan'?'Catatan khusus':'Catatan laboran'} ${st==='Ditolak'?'(alasan penolakan)':''}</label><textarea class="inp" id="aNote" rows="2">${esc(st==='Dikembalikan'?'':(p.Catatan_Admin||''))}</textarea></div>
+    ${st==='Dikembalikan'?'<p class="small muted">Item yang tidak dicentang dicatat sebagai belum kembali. Bila ada kerusakan, perbarui jumlah Baik/Rusak di tab Inventaris.</p>':''}<div id="aWarn"></div>`,
     `<button class="btn" data-close>Batal</button><button class="btn pri" id="aGo">${label}</button>`);
+  if ($('#ckAll')) $('#ckAll').onchange = e => $$('#mBody .ck').forEach(c => c.checked = e.target.checked);
   const run = async (force) => {
+    const body = {id:p.ID, status:st, catatan:$('#aNote').value, kondisi:$('#aKond')?$('#aKond').value:'', force};
+    if (cekMode){
+      const cks = $$('#mBody .ck'), belum = cks.filter(c=>!c.checked).map(c=>c.dataset.k);
+      const ringkas = cks.map(c=>`${c.dataset.k}:${c.checked?'OK':'X'}`).join(';');
+      if (st==='Dipinjam'){
+        const kosong = $$('#mBody .sn[data-req]').filter(i=>!i.value.trim());
+        if (kosong.length) return $('#aWarn').innerHTML = '<div class="note bad" style="margin-top:10px">Isi type & nomor seri untuk alat utama sebelum diserahkan.</div>';
+        if (belum.length) return $('#aWarn').innerHTML = `<div class="note bad" style="margin-top:10px">Centang semua item yang diserahkan. Belum dicek: ${belum.map(k=>esc(namaAlat(alatBy(k)))).join(', ')}</div>`;
+        body.noSeri = $$('#mBody .sn').filter(i=>i.value.trim()).map(i=>`${i.dataset.k}=${i.value.trim().replace(/[;=]/g,' ')}`).join(';');
+        body.cekSerah = ringkas;
+      } else {
+        body.cekKembali = ringkas;
+        if (belum.length){ body.kondisi = 'Tidak lengkap'; body.catatan = `Belum kembali: ${belum.map(k=>namaAlat(alatBy(k))).join(', ')}. ` + body.catatan; }
+      }
+    }
+    $('#aWarn').innerHTML = '';
     $('#aGo').disabled = true;
     try{
-      const r = await B.updatePinjam({id:p.ID, status:st, catatan:$('#aNote').value, kondisi:$('#aKond')?$('#aKond').value:'', force});
+      const r = await B.updatePinjam(body);
       if (r && r.perluKonfirmasi){ $('#aWarn').innerHTML = `<div class="note warn" style="margin-top:10px">${esc(r.error)}.<br><button class="btn sm" id="aForce" style="margin-top:6px">Tetap lanjutkan</button></div>`; $('#aForce').onclick = () => run(true); $('#aGo').disabled = false; return; }
       closeModal(); toast(`${p.ID}: ${st}`); load(true);
     }catch(e){ toast(e.message, true); $('#aGo').disabled = false; }
   };
   $('#aGo').onclick = () => run(false);
 }
+function parseSeri(s){ const o = {}; String(s||'').split(';').forEach(x => { const i = x.indexOf('='); if (i>0) o[x.slice(0,i).trim()] = x.slice(i+1).trim(); }); return o; }
 function renderInv(){
   const q = $('#invQ').value.toLowerCase().trim();
   const arr = S.alat.filter(a => !q || `${a.Kode} ${a.Nama_Alat} ${a.Merk_Tipe} ${a.Kategori}`.toLowerCase().includes(q));
@@ -939,7 +998,7 @@ function formAlat(){
   openModal('Tambah alat baru', `<form id="fAl" class="form-grid">
     <div class="fld"><label>Kode <span class="req">*</span></label><input class="inp" name="Kode" required placeholder="mis. TS-15"></div>
     <div class="fld"><label>Nama alat <span class="req">*</span></label><input class="inp" name="Nama_Alat" required></div>
-    <div class="fld"><label>Kategori</label><input class="inp" name="Kategori" list="dlK"><datalist id="dlK">${kats.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+    <div class="fld"><label>Kategori / jenis alat (pilih atau ketik jenis baru)</label><input class="inp" name="Kategori" required list="dlK"><datalist id="dlK">${kats.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
     <div class="fld"><label>Merk / tipe</label><input class="inp" name="Merk_Tipe"></div>
     <div class="fld"><label>Laboratorium</label><input class="inp" name="Laboratorium" list="dlL"><datalist id="dlL">${labs.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
     <div class="fld"><label>Jenis</label><select class="inp" name="Jenis"><option>Alat Utama</option><option>Alat Pendamping</option><option>Pelengkap</option><option>HSE</option><option>Alat Pendukung Survei</option></select></div>
@@ -967,6 +1026,21 @@ function renderPkAdm(){
     try{ await B.simpanPaket(d); toast('Paket tersimpan'); load(true); }catch(e){ toast(e.message, true); }
   });
 }
+function formPaket(){
+  const kats = [...new Set(S.alat.map(a=>a.Kategori))];
+  openModal('Tambah paket alat', `<form id="fPk" class="form-grid">
+    <div class="fld"><label>Kode paket <span class="req">*</span></label><input class="inp" name="Kode_Paket" required placeholder="mis. PK-TLS2"></div>
+    <div class="fld"><label>Nama paket <span class="req">*</span></label><input class="inp" name="Nama_Paket" required></div>
+    <div class="fld full"><label>Kategori alat utama <span class="req">*</span></label><select class="inp" name="Kategori_Utama" required>${kats.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>
+    <div class="fld full"><label>Alat pendukung per set (KODE:jumlah;…)</label><input class="inp" name="Pendukung" placeholder="PD-01:1;PD-03:1"></div>
+    <div class="fld full"><label>Deskripsi</label><input class="inp" name="Deskripsi"></div></form>
+    <div class="small muted" style="margin-top:10px">Kode alat pendukung: ${S.alat.filter(a=>a.Jenis!=='Alat Utama').map(a=>`<b>${esc(a.Kode)}</b> ${esc(a.Nama_Alat)}`).join(' · ')}</div>`,
+    `<button class="btn" data-close>Batal</button><button class="btn pri" id="pkSave">Simpan</button>`);
+  $('#pkSave').onclick = async () => { const f = $('#fPk'); if(!f.reportValidity()) return; const d = Object.fromEntries(new FormData(f).entries());
+    if (S.paket.some(p=>p.Kode_Paket===d.Kode_Paket)) return toast('Kode paket sudah dipakai', true);
+    const bad = parseItems(d.Pendukung).filter(i=>!alatBy(i.kode)); if (bad.length) return toast('Kode tidak dikenal: '+bad.map(b=>b.kode).join(', '), true);
+    try{ await B.simpanPaket(d); closeModal(); toast('Paket ditambahkan'); load(true); }catch(e){ toast(e.message, true); } };
+}
 function renderAgAdm(){
   const arr = [...S.agenda].sort((a,b)=>String(b.Tgl_Mulai).localeCompare(a.Tgl_Mulai));
   $('#agAdmTable').innerHTML = arr.length ? `<table class="tbl"><thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Jenis</th><th>Lokasi</th><th></th></tr></thead><tbody>${arr.map(a=>`<tr><td style="white-space:nowrap">${fmtD(a.Tgl_Mulai)} – ${fmtD(a.Tgl_Selesai||a.Tgl_Mulai)}</td><td><b>${esc(a.Judul)}</b></td><td><span class="ev ${evCls(a.Jenis)}" style="display:inline-block">${esc(a.Jenis)}</span></td><td>${esc(a.Lokasi)}</td><td><button class="btn sm" data-ag="${esc(a.ID)}">Ubah</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Belum ada agenda.</div>';
@@ -980,6 +1054,7 @@ function confirmBox(msg, fn){ openModal('Konfirmasi', `<p style="margin:0">${esc
 
 /* =============================== ROUTING ============================= */
 function go(v){
+  try { history.replaceState(null, '', '#' + (v==='pinjam'?'formulir':v==='admin'?'laboran':v)); } catch(e){}
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v===v));
   $$('section.view').forEach(s => s.classList.toggle('on', s.id==='v-'+v));
   $('#hprev').style.display='none';
@@ -1022,11 +1097,15 @@ $('#addAgenda').onclick = () => formAgenda(); $('#agAdd2').onclick = () => formA
 $('#cekBtn').onclick = cek; $('#cekQ').addEventListener('keydown', e => { if(e.key==='Enter') cek(); });
 $$('#adminTabs button').forEach(b => b.onclick = () => { $$('#adminTabs button').forEach(x=>x.classList.toggle('on', x===b)); ['permohonan','inventaris','paket','agendaAdm'].forEach(k => $('#a-'+k).style.display = k===b.dataset.a?'':'none'); });
 $('#pmFilter').onchange = renderPermohonan; $('#pmQ').oninput = renderPermohonan; $('#pmRefresh').onclick = () => load();
-$('#invQ').oninput = renderInv; $('#invAdd').onclick = formAlat;
+$('#invQ').oninput = renderInv; $('#invAdd').onclick = formAlat; $('#pkAddNew').onclick = formPaket;
 
 try { const a = JSON.parse(ss.get('adm')||'null'); if (a){ S.admin = a; document.body.classList.add('is-admin'); $('#roleBtn').textContent = `Keluar (${a.nama})`; $$('.admin-only').forEach(e=>e.style.display=''); } } catch(e){}
-go('dashboard');
-load();
+const ROUTE = {formulir:'pinjam', pinjam:'pinjam', katalog:'katalog', agenda:'agenda', status:'status', dashboard:'dashboard', laboran:'admin'};
+const startV = ROUTE[(location.hash||'').slice(1)] || 'dashboard';
+if (startV==='admin' && !S.admin) go('dashboard'); else go(startV);
+load().then(() => { if (startV==='admin' && !S.admin) loginBox(); });
+window.addEventListener('hashchange', () => { const v = ROUTE[(location.hash||'').slice(1)]; if (!v) return; if (v==='admin' && !S.admin) loginBox(); else if (!$('#v-'+v).classList.contains('on')) go(v); });
+
 setInterval(() => { if (!document.hidden && !$('#modal').classList.contains('on')) load(true); }, 120000);
 </script>
 </body>
